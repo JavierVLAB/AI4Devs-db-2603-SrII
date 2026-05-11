@@ -6,7 +6,7 @@
 ## Estado de las migraciones
 ✅ 2 migraciones aplicadas correctamente:
 - `20260511164545_init_lti_schema` - Schema principal con 3NF normalización
-- `20260511164745_update_employee_nullable` - Permitir employees sin company asignada
+- `20260511170356_update_employee_nullable` - Permitir employees sin company asignada
 
 ## Datos de prueba insertados
 ✅ Seed script ejecutado exitosamente con los siguientes datos:
