@@ -26,7 +26,7 @@ Sistema de gestión de procesos de selección (LTI - Learning & Talent Interview
 ### 4. Generar migración
 - ✅ Ejecutar: `npx prisma migrate dev --name init_lti_schema`
 - ✅ Revisar SQL generado en `prisma/migrations`
-- ✅ Copiar SQL a `backend/prisma/migrations/001_lti_schema.sql`
+- ✅ SQL gestionado por Prisma en `backend/prisma/migrations/20260511164545_init_lti_schema/`
 
 ### 5. Verificar contra BBDD real
 - ✅ Levantar PostgreSQL en Docker con configuración específica

@@ -34,11 +34,11 @@
 
 **Índices por tabla:**
 - **company**: `company_name_key` (UNIQUE en name)
-- **employee**: `employee_email_key` (UNIQUE), `employee_companyId_idx`, `employee_email_idx`
-- **position**: `position_companyId_idx`, `position_status_idx`, `position_companyId_status_idx` (compuesto), `position_title_idx`
-- **interview_step**: `interview_step_interviewFlowId_idx`, `interview_step_interviewTypeId_idx`, `interview_step_orderIndex_idx`
+- **employee**: `employee_email_key` (UNIQUE), `employee_companyId_idx`
+- **position**: `position_companyId_idx`, `position_interviewFlowId_idx`, `position_status_idx`, `position_companyId_status_idx` (compuesto), `position_title_idx`
+- **interview_step**: `interview_step_interviewTypeId_idx`, `interview_step_interviewFlowId_orderIndex_key` (UNIQUE compuesto)
 - **interview_type**: `interview_type_name_key` (UNIQUE)
-- **candidate**: `candidate_email_key` (UNIQUE), `candidate_email_idx`
+- **candidate**: `candidate_email_key` (UNIQUE)
 - **application**: `application_positionId_idx`, `application_candidateId_idx`, `application_status_idx`, `application_positionId_status_idx` (compuesto), `application_applicationDate_idx`
 - **interview**: `interview_applicationId_idx`, `interview_interviewStepId_idx`, `interview_employeeId_idx`, `interview_result_idx`, `interview_interviewDate_idx`
 - **education**: `education_candidateId_idx`
@@ -74,12 +74,11 @@
 ## Archivos generados
 - ✅ `backend/prisma/schema.prisma` - Schema Prisma actualizado
 - ✅ `backend/prisma/migrations/20260511164545_init_lti_schema/migration.sql` - Migración inicial
-- ✅ `backend/prisma/migrations/001_lti_schema.sql` - Copia de referencia del SQL
+- ✅ `backend/prisma/migrations/20260511164545_init_lti_schema/migration.sql` - Migración principal generada por Prisma
 - ✅ `backend/prisma/seed.ts` - Script de datos de prueba
 - ✅ `backend/prisma/validation-queries.sql` - Queries de validación
 - ✅ `backend/prisma/run-validation-queries.ts` - Runner de validación en TypeScript
 - ✅ `prompts/prompts-iniciales.md` - Documentación de prompts utilizados
-- ✅ `backend/prisma/prisma.config.ts` - Configuración de Prisma 7
 
 ## Conclusión
 ✅ **VALIDACIÓN COMPLETADA**: El schema LTI está completamente implementado, normalizado a 3NF, con índices optimizados, y todos los datos de prueba insertados correctamente. Todas las queries de validación devuelven resultados esperados.
