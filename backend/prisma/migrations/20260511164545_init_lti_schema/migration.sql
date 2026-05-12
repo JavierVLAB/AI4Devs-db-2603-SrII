@@ -211,9 +211,6 @@ CREATE INDEX "position_title_idx" ON "position"("title");
 CREATE INDEX "position_interviewFlowId_idx" ON "position"("interviewFlowId");
 
 -- CreateIndex
-CREATE INDEX "interview_step_interviewFlowId_idx" ON "interview_step"("interviewFlowId");
-
--- CreateIndex
 CREATE INDEX "interview_step_interviewTypeId_idx" ON "interview_step"("interviewTypeId");
 
 -- CreateIndex
@@ -283,7 +280,7 @@ ALTER TABLE "interview_step" ADD CONSTRAINT "interview_step_interviewFlowId_fkey
 ALTER TABLE "interview_step" ADD CONSTRAINT "interview_step_interviewTypeId_fkey" FOREIGN KEY ("interviewTypeId") REFERENCES "interview_type"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "application" ADD CONSTRAINT "application_positionId_fkey" FOREIGN KEY ("positionId") REFERENCES "position"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "application" ADD CONSTRAINT "application_positionId_fkey" FOREIGN KEY ("positionId") REFERENCES "position"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "application" ADD CONSTRAINT "application_candidateId_fkey" FOREIGN KEY ("candidateId") REFERENCES "candidate"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -292,10 +289,10 @@ ALTER TABLE "application" ADD CONSTRAINT "application_candidateId_fkey" FOREIGN 
 ALTER TABLE "interview" ADD CONSTRAINT "interview_applicationId_fkey" FOREIGN KEY ("applicationId") REFERENCES "application"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "interview" ADD CONSTRAINT "interview_interviewStepId_fkey" FOREIGN KEY ("interviewStepId") REFERENCES "interview_step"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "interview" ADD CONSTRAINT "interview_interviewStepId_fkey" FOREIGN KEY ("interviewStepId") REFERENCES "interview_step"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "interview" ADD CONSTRAINT "interview_employeeId_fkey" FOREIGN KEY ("employeeId") REFERENCES "employee"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "interview" ADD CONSTRAINT "interview_employeeId_fkey" FOREIGN KEY ("employeeId") REFERENCES "employee"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "education" ADD CONSTRAINT "education_candidateId_fkey" FOREIGN KEY ("candidateId") REFERENCES "candidate"("id") ON DELETE CASCADE ON UPDATE CASCADE;

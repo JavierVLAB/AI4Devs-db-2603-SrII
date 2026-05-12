@@ -59,7 +59,7 @@ model Employee {
   createdAt DateTime  @default(now()) @db.Timestamp(6)
   updatedAt DateTime  @updatedAt @db.Timestamp(6)
 
-  company   Company?  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  company   Company?  @relation(fields: [companyId], references: [id], onDelete: SetNull)
   interviews Interview[]
 
   @@index([companyId])
@@ -125,7 +125,6 @@ model InterviewStep {
   interviewType InterviewType  @relation(fields: [interviewTypeId], references: [id])
   interviews     Interview[]
 
-  @@index([interviewFlowId])
   @@index([interviewTypeId])
   @@unique([interviewFlowId, orderIndex])
   @@map("interview_step")
@@ -171,7 +170,7 @@ model Application {
   createdAt        DateTime          @default(now()) @db.Timestamp(6)
   updatedAt        DateTime          @updatedAt @db.Timestamp(6)
 
-  position  Position   @relation(fields: [positionId], references: [id], onDelete: Cascade)
+  position  Position   @relation(fields: [positionId], references: [id], onDelete: Restrict)
   candidate Candidate  @relation(fields: [candidateId], references: [id], onDelete: Cascade)
   interviews Interview[]
 
@@ -196,8 +195,8 @@ model Interview {
   updatedAt        DateTime        @updatedAt @db.Timestamp(6)
 
   application    Application    @relation(fields: [applicationId], references: [id], onDelete: Cascade)
-  interviewStep  InterviewStep  @relation(fields: [interviewStepId], references: [id], onDelete: Cascade)
-  employee       Employee       @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  interviewStep  InterviewStep  @relation(fields: [interviewStepId], references: [id], onDelete: Restrict)
+  employee       Employee       @relation(fields: [employeeId], references: [id], onDelete: Restrict)
 
   @@index([applicationId])
   @@index([interviewStepId])
