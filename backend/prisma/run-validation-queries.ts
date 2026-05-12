@@ -15,10 +15,11 @@ async function main() {
 
   console.log('\n=== Query 2: Entrevistas pendientes por empresa ===\n');
   const query2 = await prisma.$queryRaw`
-    SELECT e.name, pos.title, c."firstName", c."lastName", ist.name as step_name
+    SELECT comp.name AS company_name, e.name AS employee_name, pos.title, c."firstName", c."lastName", ist.name AS step_name
     FROM interview i
     JOIN interview_step ist ON i."interviewStepId" = ist.id
     JOIN employee e ON i."employeeId" = e.id
+    LEFT JOIN company comp ON e."companyId" = comp.id
     JOIN application app ON i."applicationId" = app.id
     JOIN candidate c ON app."candidateId" = c.id
     JOIN position pos ON app."positionId" = pos.id
@@ -53,7 +54,7 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e);
-    process.exit(1);
+    process.exitCode = 1;
   })
   .finally(async () => {
     await prisma.$disconnect();

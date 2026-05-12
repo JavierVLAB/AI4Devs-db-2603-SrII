@@ -57,7 +57,12 @@ CREATE TABLE "position" (
     "createdAt" TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(6) NOT NULL,
 
-    CONSTRAINT "position_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "position_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "position_salary_range_check" CHECK (
+        ("salaryMin" IS NULL OR "salaryMin" >= 0) AND
+        ("salaryMax" IS NULL OR "salaryMax" >= 0) AND
+        ("salaryMin" IS NULL OR "salaryMax" IS NULL OR "salaryMin" <= "salaryMax")
+    )
 );
 
 -- CreateTable
@@ -135,7 +140,8 @@ CREATE TABLE "interview" (
     "createdAt" TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(6) NOT NULL,
 
-    CONSTRAINT "interview_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "interview_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "interview_score_range_check" CHECK ("score" IS NULL OR "score" BETWEEN 0 AND 100)
 );
 
 -- CreateTable
@@ -190,9 +196,6 @@ CREATE UNIQUE INDEX "employee_email_key" ON "employee"("email");
 CREATE INDEX "employee_companyId_idx" ON "employee"("companyId");
 
 -- CreateIndex
-CREATE INDEX "employee_email_idx" ON "employee"("email");
-
--- CreateIndex
 CREATE INDEX "position_companyId_idx" ON "position"("companyId");
 
 -- CreateIndex
@@ -205,22 +208,22 @@ CREATE INDEX "position_companyId_status_idx" ON "position"("companyId", "status"
 CREATE INDEX "position_title_idx" ON "position"("title");
 
 -- CreateIndex
+CREATE INDEX "position_interviewFlowId_idx" ON "position"("interviewFlowId");
+
+-- CreateIndex
 CREATE INDEX "interview_step_interviewFlowId_idx" ON "interview_step"("interviewFlowId");
 
 -- CreateIndex
 CREATE INDEX "interview_step_interviewTypeId_idx" ON "interview_step"("interviewTypeId");
 
 -- CreateIndex
-CREATE INDEX "interview_step_orderIndex_idx" ON "interview_step"("orderIndex");
+CREATE UNIQUE INDEX "interview_step_interviewFlowId_orderIndex_key" ON "interview_step"("interviewFlowId", "orderIndex");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "interview_type_name_key" ON "interview_type"("name");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "candidate_email_key" ON "candidate"("email");
-
--- CreateIndex
-CREATE INDEX "candidate_email_idx" ON "candidate"("email");
 
 -- CreateIndex
 CREATE INDEX "application_positionId_idx" ON "application"("positionId");

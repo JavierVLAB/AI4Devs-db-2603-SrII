@@ -63,7 +63,6 @@ model Employee {
   interviews Interview[]
 
   @@index([companyId])
-  @@index([email])
   @@map("employee")
 }
 
@@ -94,6 +93,7 @@ model Position {
   applications  Application[]
 
   @@index([companyId])
+  @@index([interviewFlowId])
   @@index([status])
   @@index([companyId, status])
   @@index([title])
@@ -127,7 +127,7 @@ model InterviewStep {
 
   @@index([interviewFlowId])
   @@index([interviewTypeId])
-  @@index([orderIndex])
+  @@unique([interviewFlowId, orderIndex])
   @@map("interview_step")
 }
 
@@ -158,7 +158,6 @@ model Candidate {
   resumes           Resume[]
   applications      Application[]
 
-  @@index([email])
   @@map("candidate")
 }
 
